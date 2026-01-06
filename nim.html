@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Animasi Bola Keren</title>
+
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(#222, #444);
+            overflow: hidden;
+        }
+
+        .scene {
+            position: relative;
+            width: 300px;
+            height: 400px;
+        }
+
+        /* Bola */
+        .bola {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at top, #ff7676, #c40000);
+            border-radius: 50%;
+            position: absolute;
+            left: 110px;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        /* Bayangan */
+        .shadow {
+            width: 90px;
+            height: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 20px;
+            left: 105px;
+            filter: blur(8px);
+            animation: shadow 1.5s infinite ease-in-out;
+        }
+
+        /* Animasi bola */
+        @keyframes bounce {
+            0% {
+                bottom: 20px;
+                transform: scale(1.2, 0.8); /* squash */
+            }
+            50% {
+                bottom: 280px;
+                transform: scale(1, 1); /* normal */
+            }
+            100% {
+                bottom: 20px;
+                transform: scale(1.2, 0.8); /* squash */
+            }
+        }
+
+        /* Animasi bayangan */
+        @keyframes shadow {
+            0% {
+                transform: scale(1.2);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(0.5);
+                opacity: 0.2;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="scene">
+    <div class="bola"></div>
+    <div class="shadow"></div>
+</div>
+
+</body>
+</html>
